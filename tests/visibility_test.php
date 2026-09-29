@@ -80,6 +80,29 @@ final class visibility_test extends advanced_testcase {
     }
 
     /**
+     * Modules mid-delete must not throw; Moodle returns null from is_visible_on_course_page().
+     */
+    public function test_show_cm_when_deletion_in_progress(): void {
+        $this->resetAfterTest();
+        global $DB;
+
+        $course = $this->getDataGenerator()->create_course();
+        $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $page = $this->getDataGenerator()->create_module('page', [
+            'course' => $course->id,
+            'name' => 'Borrado a medias',
+        ]);
+
+        $DB->set_field('course_modules', 'deletioninprogress', 1, ['id' => $page->cmid]);
+        rebuild_course_cache($course->id, true);
+
+        $this->setUser($student);
+        $cm = get_fast_modinfo($course)->get_cm($page->cmid);
+        $this->assertFalse(visibility::show_cm($cm));
+        $this->assertFalse(visibility::is_restricted($cm));
+    }
+
+    /**
      * Completion restrictions point at the predecessor module id.
      */
     public function test_completion_predecessor_cmids(): void {

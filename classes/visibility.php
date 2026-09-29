@@ -37,7 +37,8 @@ class visibility {
      * @return bool
      */
     public static function show_cm(cm_info $cm): bool {
-        return $cm->is_visible_on_course_page();
+        // Moodle leaves uservisibleoncoursepage unset (null) when deletion is in progress.
+        return (bool) $cm->is_visible_on_course_page();
     }
 
     /**
@@ -47,7 +48,7 @@ class visibility {
      * @return bool
      */
     public static function is_restricted(cm_info $cm): bool {
-        return !$cm->uservisible && $cm->is_visible_on_course_page();
+        return !$cm->uservisible && (bool) $cm->is_visible_on_course_page();
     }
 
     /**

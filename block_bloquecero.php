@@ -4215,6 +4215,7 @@ class block_bloquecero extends block_base {
             ['sel' => '.bloquecero-tabs', 'title' => get_string('tour_forums_title', 'block_bloquecero'), 'text' => get_string('tour_forums_text', 'block_bloquecero')],
             ['sel' => '.carousel-container', 'title' => get_string('tour_sections_title', 'block_bloquecero'), 'text' => get_string('tour_sections_text', 'block_bloquecero')],
             ['sel' => '.sesiones-directo-maincard', 'title' => get_string('tour_sessions_title', 'block_bloquecero'), 'text' => get_string('tour_sessions_text', 'block_bloquecero')],
+            ['sel' => '.zoom-udima-cards', 'title' => get_string('tour_directos_title', 'block_bloquecero'), 'text' => get_string('tour_directos_text', 'block_bloquecero')],
             ['sel' => '.calendario-actividades-maincard', 'title' => get_string('tour_activities_title', 'block_bloquecero'), 'text' => get_string('tour_activities_text', 'block_bloquecero')],
         ];
         // El paso del toggle "mostrar curso" solo aplica a quien puede usarlo (profesores);
